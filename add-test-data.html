@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Test Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0e27;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 500px;
+        }
+
+        h1 {
+            margin-bottom: 1rem;
+            color: #ff1744;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff1744, #651fff);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .success {
+            color: #00e676;
+            margin-top: 1rem;
+        }
+
+        .info {
+            color: #8896ab;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🩸 Add Test Data</h1>
+        <p>Click the button below to add sample donors and blood requests</p>
+
+        <button onclick="addTestData()">Add Sample Data</button>
+        <button onclick="clearAllData()">Clear All Data</button>
+
+        <div id="message"></div>
+
+        <div class="info">
+            <p>After adding data, click below to view:</p>
+            <button onclick="location.href='admin.html'">View Admin Dashboard</button>
+            <button onclick="location.href='index.html'">Go to Website</button>
+        </div>
+    </div>
+
+    <script>
+        function addTestData() {
+            // Sample Donors
+            const sampleDonors = [
+                { id: 1, name: 'Rajesh Kumar', age: 28, gender: 'Male', bloodGroup: 'O+', phone: '9876543210', email: 'rajesh@example.com', address: 'Mumbai, Maharashtra', lastDonationDate: '2025-12-15', password: 'pass123' },
+                { id: 2, name: 'Priya Sharma', age: 25, gender: 'Female', bloodGroup: 'A+', phone: '9876543211', email: 'priya@example.com', address: 'Delhi, India', lastDonationDate: '2026-01-10', password: 'pass123' },
+                { id: 3, name: 'Amit Patel', age: 32, gender: 'Male', bloodGroup: 'B+', phone: '9876543212', email: 'amit@example.com', address: 'Ahmedabad, Gujarat', lastDonationDate: '', password: 'pass123' },
+                { id: 4, name: 'Sneha Reddy', age: 24, gender: 'Female', bloodGroup: 'AB+', phone: '9876543213', email: 'sneha@example.com', address: 'Hyderabad, Telangana', lastDonationDate: '2025-11-20', password: 'pass123' },
+                { id: 5, name: 'Vikram Singh', age: 30, gender: 'Male', bloodGroup: 'O-', phone: '9876543214', email: 'vikram@example.com', address: 'Jaipur, Rajasthan', lastDonationDate: '2026-02-01', password: 'pass123' },
+                { id: 6, name: 'Anita Desai', age: 27, gender: 'Female', bloodGroup: 'A-', phone: '9876543215', email: 'anita@example.com', address: 'Pune, Maharashtra', lastDonationDate: '', password: 'pass123' }
+            ];
+
+            // Sample Blood Requests
+            const sampleRequests = [
+                { id: 101, patientName: 'Ramesh Verma', bloodGroupNeeded: 'O+', unitsRequired: 2, hospitalName: 'City Hospital', city: 'Mumbai', contactNumber: '9123456780', status: 'Pending', requestDate: '2026-02-14' },
+                { id: 102, patientName: 'Sunita Kapoor', bloodGroupNeeded: 'A+', unitsRequired: 3, hospitalName: 'Apollo Hospital', city: 'Delhi', contactNumber: '9123456781', status: 'Approved', requestDate: '2026-02-13' },
+                { id: 103, patientName: 'Anil Joshi', bloodGroupNeeded: 'B-', unitsRequired: 1, hospitalName: 'Max Hospital', city: 'Bangalore', contactNumber: '9123456782', status: 'Pending', requestDate: '2026-02-14' },
+                { id: 104, patientName: 'Meera Nair', bloodGroupNeeded: 'AB+', unitsRequired: 2, hospitalName: 'Fortis Hospital', city: 'Chennai', contactNumber: '9123456783', status: 'Rejected', requestDate: '2026-02-12' }
+            ];
+
+            // Sample Contact Messages
+            const sampleMessages = [
+                { id: 201, name: 'Karan Mehta', email: 'karan@example.com', message: 'How can I register as a blood donor?', date: '2026-02-14T10:30:00' },
+                { id: 202, name: 'Pooja Gupta', email: 'pooja@example.com', message: 'Is there any age limit for blood donation?', date: '2026-02-13T15:45:00' },
+                { id: 203, name: 'Suresh Iyer', email: 'suresh@example.com', message: 'Great initiative! How can I help?', date: '2026-02-14T09:20:00' }
+            ];
+
+            // Save to localStorage
+            localStorage.setItem('donors', JSON.stringify(sampleDonors));
+            localStorage.setItem('bloodRequests', JSON.stringify(sampleRequests));
+            localStorage.setItem('contactMessages', JSON.stringify(sampleMessages));
+
+            document.getElementById('message').innerHTML = `
+                <div class="success">
+                    <h2>✓ Success!</h2>
+                    <p><strong>6 Donors</strong> added</p>
+                    <p><strong>4 Blood Requests</strong> added</p>
+                    <p><strong>3 Contact Messages</strong> added</p>
+                    <p style="margin-top: 1rem;">Click "View Admin Dashboard" below to see the data!</p>
+                </div>
+            `;
+        }
+
+        function clearAllData() {
+            localStorage.removeItem('donors');
+            localStorage.removeItem('bloodRequests');
+            localStorage.removeItem('contactMessages');
+
+            document.getElementById('message').innerHTML = `
+                <div class="success">
+                    <h2>✓ All Data Cleared!</h2>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>

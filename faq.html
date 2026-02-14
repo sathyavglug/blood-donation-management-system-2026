@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - BloodConnect Bharat 2026</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 23, 68, 0.05);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer-content {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+        }
+
+        .faq-category {
+            margin-bottom: 3rem;
+        }
+
+        .faq-category-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🩸</span>
+                <span class="logo-text">BloodConnect <span class="bharat-text">Bharat 2026</span></span>
+            </div>
+            <a href="index.html" class="btn btn-login">Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 120px; padding-bottom: 60px;">
+        <div class="legal-page">
+            <h1>Frequently Asked Questions (FAQ)</h1>
+            <p class="last-updated">Find answers to common questions about blood donation</p>
+
+            <!-- General Questions -->
+            <div class="faq-category">
+                <h2 class="faq-category-title">
+                    <span class="category-icon">ℹ️</span>
+                    General Questions
+                </h2>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What is BloodConnect Bharat 2026?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            BloodConnect Bharat 2026 is a free online platform that connects blood donors with patients
+                            in need. We help save lives by making it easier to find matching blood groups during
+                            emergencies and regular medical needs across India.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is this service free?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes! BloodConnect Bharat 2026 is completely free for both donors and recipients. We believe
+                            in voluntary blood donation and do not charge any fees. Blood donation should never be a
+                            commercial transaction.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How does BloodConnect work?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            It's simple: 1) Donors register with their blood group and details. 2) When someone needs
+                            blood, they submit a request. 3) We match the blood group and notify eligible donors. 4)
+                            Willing donors can respond and help save a life!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eligibility Questions -->
+            <div class="faq-category">
+                <h2 class="faq-category-title">
+                    <span class="category-icon">✅</span>
+                    Eligibility & Requirements
+                </h2>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Who can donate blood?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            To donate blood, you must be:
+                            <ul>
+                                <li>Between 18 and 65 years of age</li>
+                                <li>Weighing at least 50 kg (110 lbs)</li>
+                                <li>In good health and physically fit</li>
+                                <li>Free from infectious diseases</li>
+                                <li>Not pregnant or breastfeeding</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How often can I donate blood?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            You can safely donate blood once every <strong>3 months (90 days)</strong>. This gap allows
+                            your body to completely replenish the donated blood and ensures your health is not affected.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I donate if I have tattoos or piercings?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            If you got a tattoo or piercing recently, you should wait for <strong>6 months</strong>
+                            before donating blood. This is a safety measure to prevent potential infections.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can students donate blood?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes! Students aged 18 and above who meet all health requirements can donate blood. In fact,
+                            student donors are encouraged as they help create a regular donor base for emergencies.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donation Process -->
+            <div class="faq-category">
+                <h2 class="faq-category-title">
+                    <span class="category-icon">🩸</span>
+                    Donation Process
+                </h2>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How long does blood donation take?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            The actual blood donation takes only <strong>8-10 minutes</strong>. However, including
+                            registration, medical check-up, and rest time after donation, the entire process takes about
+                            45-60 minutes.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Does blood donation hurt?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Most donors feel only a brief pinch when the needle is inserted. There is minimal pain
+                            during the donation process. The discomfort is very minor compared to the joy of saving
+                            someone's life!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What should I do before donating blood?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <strong>Before Donation:</strong>
+                            <ul>
+                                <li>Get adequate sleep (6-8 hours)</li>
+                                <li>Eat a healthy meal before donating</li>
+                                <li>Drink plenty of water</li>
+                                <li>Avoid fatty foods</li>
+                                <li>Bring a valid ID proof</li>
+                                <li>Inform about any medications you're taking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What should I do after donating blood?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <strong>After Donation:</strong>
+                            <ul>
+                                <li>Rest for 10-15 minutes</li>
+                                <li>Drink fluids (juice, water)</li>
+                                <li>Eat a snack</li>
+                                <li>Avoid heavy exercise for 24 hours</li>
+                                <li>Keep the bandage on for a few hours</li>
+                                <li>Drink extra water throughout the day</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platform Usage -->
+            <div class="faq-category">
+                <h2 class="faq-category-title">
+                    <span class="category-icon">💻</span>
+                    Using the Platform
+                </h2>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I register as a donor?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Click on "Register as Donor" button on the home page. Fill in your details including name,
+                            age, blood group, contact information, and address. Create a password and submit. You'll
+                            receive a confirmation and can then log in anytime.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I request blood?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Click on "Request Blood" button. Fill in patient details, required blood group, number of
+                            units needed, hospital information, and contact details. Submit the request. We will match
+                            it with available donors and send notifications.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Will I be notified about blood requests?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes! When a blood request matches your blood group and you're eligible to donate (based on
+                            last donation date), you will receive notifications. You can choose to respond or not - it's
+                            completely voluntary.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is my information safe?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Absolutely! We take privacy very seriously. Your information is encrypted and stored
+                            securely. We never sell or share your data without permission. Read our <a
+                                href="privacy.html" style="color: var(--primary-color);">Privacy Policy</a> for complete
+                            details.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safety & Health -->
+            <div class="faq-category">
+                <h2 class="faq-category-title">
+                    <span class="category-icon">🛡️</span>
+                    Safety & Health
+                </h2>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is blood donation safe?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes, blood donation is completely safe! Sterile, single-use needles are used for each
+                            donation and immediately discarded. There is no risk of getting any infection or disease
+                            from donating blood. Medical professionals monitor the entire process.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Will donating blood make me weak?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            No! Your body quickly replaces the donated blood. Plasma is replaced within 24 hours, red
+                            blood cells within 4-6 weeks. You may feel slightly tired immediately after, but with proper
+                            rest and nutrition, you'll feel normal within a day.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I donate during COVID-19 pandemic?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            If you've recovered from COVID-19, wait for <strong>14 days</strong> after complete
+                            recovery. If you've been vaccinated, you can donate immediately. Always follow the latest
+                            guidelines from health authorities and blood banks.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="faq-category">
+                <h2 class="faq-category-title">
+                    <span class="category-icon">📞</span>
+                    Still Have Questions?
+                </h2>
+                <div
+                    style="background: var(--bg-card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        If you couldn't find the answer to your question, feel free to contact us:
+                    </p>
+                    <ul style="list-style: none; color: var(--text-secondary); line-height: 2;">
+                        <li><strong>Email:</strong> support@bloodconnect.com</li>
+                        <li><strong>Phone:</strong> +91 9361371577</li>
+                        <li><strong>Address:</strong> 123 Health Street, Medical City, India</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="legal-footer">
+                <a href="index.html" class="btn btn-primary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const allFAQs = document.querySelectorAll('.faq-item');
+
+            // Close all other items
+            allFAQs.forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Toggle current item
+            faqItem.classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

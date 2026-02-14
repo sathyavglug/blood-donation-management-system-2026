@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodConnect Bharat 2026 - Loading...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Blood Drip Canvas */
+        #bloodCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Dark gradient background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at top, #1a0000 0%, #000000 50%, #0a0000 100%);
+            z-index: 0;
+        }
+
+        /* Main splash container */
+        .splash-container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Blood drop icon */
+        .blood-drop {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            cursor: pointer;
+            position: relative;
+            animation: pulse 2s ease-in-out infinite, float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(255, 0, 0, 0.8)) drop-shadow(0 0 80px rgba(255, 0, 0, 0.4));
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .blood-drop svg {
+            width: 100%;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .blood-drop:hover {
+            animation: pulse 1s ease-in-out infinite;
+            filter: drop-shadow(0 0 60px rgba(255, 0, 0, 1)) drop-shadow(0 0 100px rgba(255, 0, 0, 0.6));
+        }
+
+        .blood-drop path {
+            fill: url(#bloodGradient);
+        }
+
+        /* Title styling */
+        .splash-title {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff0000 0%, #ff1744 30%, #dc0000 70%, #8b0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: titleGlow 3s ease-in-out infinite;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        @keyframes titleGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 30px rgba(255, 0, 0, 0.9));
+            }
+        }
+
+        .splash-subtitle {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-bottom: 3rem;
+            animation: subtitleFade 2s ease;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        @keyframes subtitleFade {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Enter button */
+        .enter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.25rem 3rem;
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: white;
+            border: 2px solid #ff1744;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            animation: buttonPulse 2.5s ease-in-out infinite;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enter-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .enter-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.9), 0 15px 40px rgba(0, 0, 0, 0.7);
+            border-color: #ff0000;
+        }
+
+        @keyframes buttonPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(255, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 60px rgba(255, 0, 0, 0.9), 0 15px 40px rgba(0, 0, 0, 0.7);
+            }
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.8), transparent);
+            border-radius: 50%;
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-20vh) rotate(360deg);
+            }
+        }
+
+        /* Loading text */
+        .loading-text {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff3333;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 10;
+            animation: loadingBlink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loadingBlink {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .splash-title {
+                font-size: 2.5rem;
+            }
+
+            .splash-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .blood-drop {
+                width: 150px;
+                height: 150px;
+            }
+
+            .enter-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Gradient -->
+    <div class="bg-gradient"></div>
+
+    <!-- Blood Drip Canvas -->
+    <canvas id="bloodCanvas"></canvas>
+
+    <!-- Particles Container -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Main Content -->
+    <div class="splash-container">
+        <div class="blood-drop" onclick="window.location.href='index.html'">
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <linearGradient id="bloodGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff0000;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#cc0000;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#8b0000;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path
+                    d="M50 10 C50 10, 20 35, 20 55 C20 75, 35 90, 50 90 C65 90, 80 75, 80 55 C80 35, 50 10, 50 10 Z" />
+            </svg>
+        </div>
+
+        <h1 class="splash-title">BloodConnect Bharat 2026</h1>
+        <p class="splash-subtitle">🩸 Donate Blood, Save Lives 🩸</p>
+
+        <a href="index.html" class="enter-btn">
+            <span style="position: relative; z-index: 1;">Enter Website</span>
+            <span style="position: relative; z-index: 1;">→</span>
+        </a>
+    </div>
+
+    <!-- Loading Text -->
+    <div class="loading-text">Loading Blood Donation Portal...</div>
+
+    <script>
+        // Blood Drip Animation on Canvas
+        const canvas = document.getElementById('bloodCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class BloodDrop {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = -20;
+                this.speed = Math.random() * 2 + 1;
+                this.size = Math.random() * 15 + 5;
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+
+            update() {
+                this.y += this.speed;
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(255, 0, 0, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.ellipse(this.x, this.y, this.size / 2, this.size, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // drip tail
+                ctx.fillStyle = `rgba(200, 0, 0, ${this.opacity * 0.6})`;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y - this.size);
+                ctx.lineTo(this.x - this.size / 4, this.y - this.size * 2);
+                ctx.lineTo(this.x + this.size / 4, this.y - this.size * 2);
+                ctx.closePath();
+                ctx.fill();
+            }
+        }
+
+        const bloodDrops = [];
+        for (let i = 0; i < 30; i++) {
+            bloodDrops.push(new BloodDrop());
+        }
+
+        function animateBlood() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            bloodDrops.forEach(drop => {
+                drop.update();
+                drop.draw();
+            });
+            requestAnimationFrame(animateBlood);
+        }
+
+        animateBlood();
+
+        // Floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = (Math.random() * 6 + 2) + 'px';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Auto redirect after 5 seconds
+        setTimeout(() => {
+            document.querySelector('.loading-text').textContent = 'Redirecting...';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }, 5000);
+    </script>
+</body>
+
+</html>
